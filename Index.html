@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERARY | Joyería & Detalles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0b0b0c; color: #f4f4f5; }
+    .font-serif-brand { font-family: 'Cormorant Garamond', serif; }
+    .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8024 100%); }
+    .gold-text { background: linear-gradient(135deg, #e5c158 0%, #f7e9b5 50%, #c59b27 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0b0b0c]/90 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 id="brand-name" class="font-serif-brand text-2xl sm:text-3xl tracking-[0.2em] font-bold gold-text">VERARY</h1>
+        <p class="text-[10px] text-zinc-400 tracking-[0.25em] uppercase">Joyería • Santiago</p>
+      </div>
+      <a href="#catalogo" class="text-xs sm:text-sm font-medium px-4 py-2 rounded-full border border-amber-500/40 text-amber-200 hover:bg-amber-500/10 transition">
+        Ver Modelos
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO / PROPUESTA DE VALOR -->
+  <section class="max-w-5xl mx-auto px-4 pt-12 pb-8 text-center">
+    <span class="inline-block text-xs uppercase tracking-widest text-amber-400/90 bg-amber-500/10 px-3 py-1 rounded-full mb-4 border border-amber-500/20">
+      Presentación de Regalo Incluida
+    </span>
+    <h2 class="font-serif-brand text-3xl sm:text-5xl font-bold text-white leading-tight max-w-2xl mx-auto">
+      Detalles que brillan, <span class="gold-text">listos para regalar</span>
+    </h2>
+    <p class="text-zinc-400 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+      Joyería laminada en plata de alto brillo. Cada pieza incluye cajita rígida de presentación, bolsa de regalo y guía de cuidados.
+    </p>
+
+    <!-- SELLOS DE PRESENTACIÓN -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto mt-8 text-xs text-zinc-300">
+      <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
+        <div class="text-amber-400 font-semibold mb-0.5">🎁 Lista para regalar</div>
+        <div class="text-[11px] text-zinc-400">Caja + bolsa incluida</div>
+      </div>
+      <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
+        <div class="text-amber-400 font-semibold mb-0.5">✨ Alto Brillo</div>
+        <div class="text-[11px] text-zinc-400">Laminado en plata</div>
+      </div>
+      <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3">
+        <div class="text-amber-400 font-semibold mb-0.5">💬 Atención Directa</div>
+        <div class="text-[11px] text-zinc-400">Consulta stock al instante</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <main id="catalogo" class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Filtros -->
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+      <h3 class="font-serif-brand text-2xl font-semibold text-white">Modelos Disponibles</h3>
+      <div class="flex gap-2 text-xs">
+        <button onclick="filtrar('todos', this)" class="filtro-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-black font-semibold">Todos</button>
+        <button onclick="filtrar('cadenas', this)" class="filtro-btn px-3.5 py-1.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Cadenas</button>
+        <button onclick="filtrar('pulseras', this)" class="filtro-btn px-3.5 py-1.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700">Pulseras</button>
+      </div>
+    </div>
+
+    <!-- Grilla de Productos -->
+    <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Se llena automáticamente desde el arreglo PRODUCTOS -->
+    </div>
+  </main>
+
+  <!-- SECCIÓN TRANSPARENCIA Y CUIDADOS -->
+  <section class="max-w-5xl mx-auto px-4 py-10">
+    <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 sm:p-8">
+      <h4 class="font-serif-brand text-xl sm:text-2xl text-amber-200 mb-2">¿Qué incluye tu compra y cómo cuidar tu joya?</h4>
+      <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+        Nuestras piezas cuentan con <strong class="text-zinc-200">laminado en plata de alto brillo</strong> (acabado fino, liviano y cómodo para uso diario o eventos). Para conservar su brillo intacto por mucho tiempo, recomendamos evitar el contacto directo con perfumes, cremas, cloro o agua de mar, y guardarla en su caja incluida después de usarla.
+      </p>
+    </div>
+  </section>
+
+  <!-- MODAL DE CONSULTA RÁPIDA A WHATSAPP -->
+  <div id="modal-pedido" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button onclick="cerrarModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">&times;</button>
+      
+      <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Consultar Disponibilidad</span>
+      <h3 id="modal-titulo" class="font-serif-brand text-2xl text-white mt-0.5">Nombre Producto</h3>
+      <p id="modal-precio" class="text-lg font-bold text-amber-300 mt-1">$12.990</p>
+
+      <div class="space-y-4 mt-5 text-sm">
+        <div id="campo-letra" class="hidden">
+          <label class="block text-xs text-zinc-400 mb-1">¿Qué letra o inicial buscas?</label>
+          <input type="text" id="input-letra" maxlength="2" placeholder="Ej: A, M, S..." class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500 uppercase">
+        </div>
+
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Tu Comuna</label>
+          <input type="text" id="input-comuna" placeholder="Ej: La Florida, Ñuñoa, Providencia..." class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <button onclick="enviarWhatsApp()" class="w-full gold-gradient text-black font-semibold py-3 rounded-xl hover:opacity-95 transition flex items-center justify-center gap-2 mt-2 shadow-lg">
+          <span>Consultar por WhatsApp</span>
+        </button>
+        <p class="text-[11px] text-center text-zinc-500">Te confirmamos stock y coordinamos la entrega directamente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500">
+    <p>© 2026 VERARY • Santiago, Chile</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN RÁPIDA (AQUÍ EDITAS TODO)
+    // ==========================================
+    const WHATSAPP_NUMERO = "56971070374";
+
+    const PRODUCTOS = [
+      {
+        id: 1,
+        categoria: "cadenas",
+        nombre: "Cadena + Dije Inicial",
+        descripcion: "Laminada en plata de alto brillo. Largo 45 cm + caja y bolsa de regalo.",
+        precio: "$12.990",
+        etiqueta: "2 por $22.000",
+        requiereLetra: true,
+        imagen: ""
+      },
+      {
+        id: 2,
+        categoria: "pulseras",
+        nombre: "Pulsera Eslabón Cubano",
+        descripcion: "Diseño clásico unisex laminado en plata. Largo 19 cm + caja de presentación.",
+        precio: "$11.990",
+        etiqueta: "Incluye caja",
+        requiereLetra: false,
+        imagen: ""
+      },
+      {
+        id: 3,
+        categoria: "pulseras",
+        nombre: "Pulsera Torzal / Soga Fina",
+        descripcion: "Brillo intenso con broche seguro. Ideal para uso diario o regalo.",
+        precio: "$11.990",
+        etiqueta: "Incluye caja",
+        requiereLetra: false,
+        imagen: ""
+      }
+    ];
+
+    let productoSeleccionado = null;
+
+    function renderProductos(filtro = 'todos') {
+      const grid = document.getElementById('grid-productos');
+      grid.innerHTML = '';
+
+      const filtrados = filtro === 'todos' 
+        ? PRODUCTOS 
+        : PRODUCTOS.filter(p => p.categoria === filtro);
+
+      filtrados.forEach(prod => {
+        const imgHtml = prod.imagen 
+          ? `<img src="${prod.imagen}" alt="${prod.nombre}" class="w-full h-56 object-cover">`
+          : `<div class="w-full h-56 bg-zinc-950 border-b border-zinc-800 flex flex-col items-center justify-center text-zinc-600 p-4 text-center">
+               <span class="text-2xl mb-1">✨</span>
+               <span class="text-xs uppercase tracking-widest">Foto del producto aquí</span>
+             </div>`;
+
+        grid.innerHTML += `
+          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/40 transition">
+            <div>
+              <div class="relative">
+                ${imgHtml}
+                <span class="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-amber-300 text-[11px] font-medium px-2.5 py-1 rounded-full border border-amber-500/30">
+                  ${prod.etiqueta}
+                </span>
+              </div>
+              <div class="p-5">
+                <h4 class="font-serif-brand text-xl font-bold text-white">${prod.nombre}</h4>
+                <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${prod.descripcion}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-zinc-800/60">
+              <div>
+                <span class="text-[11px] text-zinc-500 block">Valor con caja</span>
+                <span class="text-lg font-bold text-amber-300">${prod.precio}</span>
+              </div>
+              <button onclick="abrirModal(${prod.id})" class="px-4 py-2 rounded-xl bg-amber-500/15 text-amber-200 border border-amber-500/40 text-xs font-semibold hover:bg-amber-500 hover:text-black transition">
+                Lo quiero
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filtrar(categoria, btnSeleccionado) {
+      document.querySelectorAll('.filtro-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-black', 'font-semibold');
+        btn.classList.add('bg-zinc-900', 'text-zinc-300');
+      });
+      btnSeleccionado.classList.remove('bg-zinc-900', 'text-zinc-300');
+      btnSeleccionado.classList.add('bg-amber-500', 'text-black', 'font-semibold');
+      renderProductos(categoria);
+    }
+
+    function abrirModal(id) {
+      productoSeleccionado = PRODUCTOS.find(p => p.id === id);
+      document.getElementById('modal-titulo').innerText = productoSeleccionado.nombre;
+      document.getElementById('modal-precio').innerText = productoSeleccionado.precio;
+      
+      const campoLetra = document.getElementById('campo-letra');
+      if (productoSeleccionado.requiereLetra) {
+        campoLetra.classList.remove('hidden');
+      } else {
+        campoLetra.classList.add('hidden');
+      }
+
+      document.getElementById('modal-pedido').classList.remove('hidden');
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal-pedido').classList.add('hidden');
+    }
+
+    function enviarWhatsApp() {
+      const comuna = document.getElementById('input-comuna').value.trim() || "No especificada";
+      const letra = document.getElementById('input-letra').value.trim().toUpperCase();
+
+      let detalleLetra = productoSeleccionado.requiereLetra && letra ? `\n• Inicial: *${letra}*` : '';
+
+      const mensaje = `Hola VERARY! Me interesa este modelo del catálogo:\n\n• Producto: *${productoSeleccionado.nombre}* (${productoSeleccionado.precio})${detalleLetra}\n• Comuna: *${comuna}*\n\n¿Tienen disponibilidad?`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+
+    renderProductos();
+  </script>
+</body>
+</html>
