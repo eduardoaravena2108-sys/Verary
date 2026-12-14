@@ -1,2 +1,2 @@
-# Verary
+# verary
 Joyeria
